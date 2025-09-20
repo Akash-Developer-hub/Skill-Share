@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Skill Share</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(to top, #003366 0%, #3399ff 100%);
+            color: white;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            transition: background 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .profile-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .profile-header .username {
+            font-size: 1.5rem;
+            color: #ffcc00;
+            margin-bottom: 10px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: rgba(0, 51, 102, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 2px solid #3399ff;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(51, 153, 255, 0.3);
+        }
+        
+        .stat-card .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .stat-card .value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffcc00;
+            margin-bottom: 10px;
+        }
+        
+        .stat-card .label {
+            font-size: 1.1rem;
+            color: #a8cfff;
+        }
+        
+        .progress-section, .categories-section, .recent-activities {
+            background: rgba(0, 51, 102, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            border: 2px solid #3399ff;
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            margin-bottom: 20px;
+            color: #fff;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+        
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            height: 20px;
+            border-radius: 10px;
+            transition: width 0.3s;
+        }
+        
+        .progress-text {
+            text-align: center;
+            color: #a8cfff;
+            margin-top: 10px;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .category-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #3399ff;
+        }
+        
+        .category-item .category-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .category-item .category-count {
+            color: #ffcc00;
+            font-size: 1.2rem;
+        }
+        
+        .activities-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .activity-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .activity-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .activity-details {
+            font-size: 0.9rem;
+            color: #a8cfff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .activity-score {
+            color: #ffcc00;
+            font-weight: 600;
+        }
+        
+        .achievements {
+            background: rgba(0, 51, 102, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            border: 2px solid #3399ff;
+        }
+        
+        .achievement-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .achievement {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #3399ff;
+        }
+        
+        .achievement.unlocked {
+            background: rgba(40, 167, 69, 0.2);
+            border-color: #28a745;
+        }
+        
+        .achievement .badge {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .achievement .title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .achievement .description {
+            font-size: 0.9rem;
+            color: #a8cfff;
+        }
+        
+        .actions {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .action-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #3399ff, #66b3ff);
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            margin: 0 10px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .action-btn:hover {
+            background: linear-gradient(45deg, #2980b9, #5499d4);
+            transform: translateY(-2px);
+        }
+        
+        .logout-btn {
+            background: linear-gradient(45deg, #dc3545, #e55353);
+        }
+        
+        .logout-btn:hover {
+            background: linear-gradient(45deg, #c82333, #dc3545);
+        }
+        
+        .loading {
+            text-align: center;
+            color: #a8cfff;
+            font-style: italic;
+        }
+        
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .action-btn {
+                display: block;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="{{ url_for('home') }}" class="back-btn">← Back to Home</a>
+        
+        <div class="profile-header">
+            <h1>User Profile</h1>
+            <div class="username">{{ username }}</div>
+            <p>Member since {{ user_data.created_date[:10] if user_data.created_date else 'Unknown' }}</p>
+        </div>
+        
+        <!-- Dynamic Statistics Grid -->
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="icon">🏆</div>
+                <div class="value" id="totalPoints">{{ user_data.score or 0 }}</div>
+                <div class="label">Total Points</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="icon">📈</div>
+                <div class="value" id="currentLevel">{{ user_data.current_level or 1 }}</div>
+                <div class="label">Current Level</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="icon">✅</div>
+                <div class="value" id="tasksCompleted">{{ (user_data.completed_daily_tasks or [])|length }}</div>
+                <div class="label">Tasks Completed</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="icon">🎯</div>
+                <div class="value" id="avgQuizScore">--</div>
+                <div class="label">Avg Quiz Score</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="icon">📅</div>
+                <div class="value" id="currentWeek">--</div>
+                <div class="label">Current Week</div>
+            </div>
+        </div>
+        
+        <!-- Level Progress Section -->
+        <div class="progress-section">
+            <h2 class="section-title">Level Progress</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="levelProgress" style="width: 0%"></div>
+            </div>
+            <div class="progress-text" id="progressText">
+                Loading progress...
+            </div>
+        </div>
+        
+        <!-- Categories Completed -->
+        <div class="categories-section">
+            <h2 class="section-title">Learning Categories</h2>
+            <div class="categories-grid" id="categoriesGrid">
+                <div class="loading">Loading categories...</div>
+            </div>
+        </div>
+        
+        <!-- Recent Activities -->
+        <div class="recent-activities">
+            <h2 class="section-title">Recent Activities</h2>
+            <div class="activities-list" id="activitiesList">
+                <div class="loading">Loading recent activities...</div>
+            </div>
+        </div>
+        
+        <!-- Achievements -->
+        <div class="achievements">
+            <h2 class="section-title">Achievements</h2>
+            <div class="achievement-list" id="achievementsList">
+                <!-- Achievements will be populated dynamically -->
+                <div class="loading">Loading achievements...</div>
+            </div>
+        </div>
+        
+        <div class="actions">
+            <a href="{{ url_for('daily_task') }}" class="action-btn">Daily Tasks</a>
+            <a href="{{ url_for('level_page') }}" class="action-btn">Level Progress</a>
+            <a href="{{ url_for('information') }}" class="action-btn">Information</a>
+            <a href="{{ url_for('signin') }}" class="action-btn logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <script>
+        // Load user statistics from the API
+        async function loadUserStats() {
+            try {
+                const response = await fetch('/api/user-stats');
+                if (!response.ok) throw new Error('Failed to load stats');
+                
+                const stats = await response.json();
+                
+                // Update statistics cards
+                document.getElementById('totalPoints').textContent = stats.total_points || 0;
+                document.getElementById('currentLevel').textContent = stats.current_level || 1;
+                document.getElementById('tasksCompleted').textContent = stats.total_tasks_completed || 0;
+                document.getElementById('avgQuizScore').textContent = 
+                    stats.average_quiz_score ? `${stats.average_quiz_score}%` : '--';
+                document.getElementById('currentWeek').textContent = stats.current_week || 1;
+                
+                // Update level progress
+                const currentLevel = stats.current_level || 1;
+                const progressPercent = ((currentLevel - 1) % 10) * 10; // 10 levels per cycle
+                document.getElementById('levelProgress').style.width = `${progressPercent}%`;
+                document.getElementById('progressText').textContent = 
+                    `Level ${currentLevel} - ${progressPercent}% to next level`;
+                
+                // Update categories
+                updateCategories(stats.categories_completed || {});
+                
+                // Update recent activities
+                updateRecentActivities(stats.recent_activities || []);
+                
+                // Update achievements
+                updateAchievements(stats);
+                
+            } catch (error) {
+                console.error('Error loading user stats:', error);
+                document.getElementById('categoriesGrid').innerHTML = 
+                    '<div class="loading">Error loading data. Please refresh the page.</div>';
+            }
+        }
+        
+        function updateCategories(categories) {
+            const categoriesGrid = document.getElementById('categoriesGrid');
+            
+            if (Object.keys(categories).length === 0) {
+                categoriesGrid.innerHTML = '<div class="loading">No categories completed yet.</div>';
+                return;
+            }
+            
+            categoriesGrid.innerHTML = '';
+            Object.entries(categories).forEach(([category, count]) => {
+                const categoryDiv = document.createElement('div');
+                categoryDiv.className = 'category-item';
+                categoryDiv.innerHTML = `
+                    <div class="category-name">${category}</div>
+                    <div class="category-count">${count}</div>
+                `;
+                categoriesGrid.appendChild(categoryDiv);
+            });
+        }
+        
+        function updateRecentActivities(activities) {
+            const activitiesList = document.getElementById('activitiesList');
+            
+            if (activities.length === 0) {
+                activitiesList.innerHTML = '<div class="loading">No recent activities.</div>';
+                return;
+            }
+            
+            activitiesList.innerHTML = '';
+            activities.forEach(activity => {
+                const activityDiv = document.createElement('div');
+                activityDiv.className = 'activity-item';
+                activityDiv.innerHTML = `
+                    <div class="activity-title">${activity.title}</div>
+                    <div class="activity-details">
+                        <span>${activity.category} • ${activity.date}</span>
+                        <span class="activity-score">+${activity.points} pts</span>
+                    </div>
+                `;
+                activitiesList.appendChild(activityDiv);
+            });
+        }
+        
+        function updateAchievements(stats) {
+            const achievementsList = document.getElementById('achievementsList');
+            
+            const achievements = [
+                {
+                    badge: '🌟',
+                    title: 'First Steps',
+                    description: 'Earn your first 50 points',
+                    unlocked: (stats.total_points || 0) >= 50
+                },
+                {
+                    badge: '📚',
+                    title: 'Task Master',
+                    description: 'Complete your first daily task',
+                    unlocked: (stats.total_tasks_completed || 0) >= 1
+                },
+                {
+                    badge: '🚀',
+                    title: 'Rising Star',
+                    description: 'Reach level 5',
+                    unlocked: (stats.current_level || 1) >= 5
+                },
+                {
+                    badge: '💎',
+                    title: 'Point Collector',
+                    description: 'Accumulate 500 points',
+                    unlocked: (stats.total_points || 0) >= 500
+                },
+                {
+                    badge: '🎯',
+                    title: 'Quiz Master',
+                    description: 'Achieve 90% average quiz score',
+                    unlocked: (stats.average_quiz_score || 0) >= 90
+                },
+                {
+                    badge: '🏅',
+                    title: 'Dedicated Learner',
+                    description: 'Reach level 10',
+                    unlocked: (stats.current_level || 1) >= 10
+                },
+                {
+                    badge: '⭐',
+                    title: 'Week Warrior',
+                    description: 'Complete tasks for 4 weeks',
+                    unlocked: (stats.current_week || 1) >= 4
+                },
+                {
+                    badge: '🔥',
+                    title: 'High Achiever',
+                    description: 'Accumulate 1000 points',
+                    unlocked: (stats.total_points || 0) >= 1000
+                }
+            ];
+            
+            achievementsList.innerHTML = '';
+            achievements.forEach(achievement => {
+                const achievementDiv = document.createElement('div');
+                achievementDiv.className = `achievement ${achievement.unlocked ? 'unlocked' : ''}`;
+                achievementDiv.innerHTML = `
+                    <div class="badge">${achievement.badge}</div>
+                    <div class="title">${achievement.title}</div>
+                    <div class="description">${achievement.description}</div>
+                `;
+                achievementsList.appendChild(achievementDiv);
+            });
+        }
+        
+        // Load stats when page loads
+        document.addEventListener('DOMContentLoaded', loadUserStats);
+        
+        // Refresh stats every 30 seconds
+        setInterval(loadUserStats, 30000);
+    </script>
+</body>
+</html>

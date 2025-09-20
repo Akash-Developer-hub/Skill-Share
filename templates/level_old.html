@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Level Progression - Skill Share</title>
+  <style>
+    body, html {
+      margin: 0; padding: 0; height: 100%;
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(to top, #003366 0%, #3399ff 100%);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      position: relative;
+    }
+    .top-right-info {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: rgba(0, 51, 102, 0.8);
+      border-left: 4px solid #3399ff;
+      border-bottom: 4px solid #3399ff;
+      padding: 10px 20px;
+      border-radius: 0 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      z-index: 1000;
+    }
+
+    .top-right-info .star {
+      color: gold;
+      font-size: 1.5rem;
+    }
+   .levels {
+  display: flex;
+  flex-direction: column; 
+  gap: 15px;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+    .level {
+      background: rgba(0, 51, 102, 0.7);
+      border: 2px solid #3399ff;
+      border-radius: 10px;
+      padding: 15px 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s, transform 0.2s;
+      user-select: none;
+    }
+
+    .level:hover:not(.locked) {
+      background: #3399ff;
+      transform: scale(1.05);
+    }
+
+    .level.locked {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .level .level-number {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .level .status {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffcc00;
+    }
+    .levels::-webkit-scrollbar {
+      width: 8px;
+    }
+    .levels::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .levels::-webkit-scrollbar-thumb {
+      background-color: #3399ff;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        max-width: 100%;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-right-info">
+    <div>Level: <span id="current-level">1</span></div>
+    <div>Score: <span id="score">0</span></div>
+    <div class="star">⭐</div>
+  </div>
+
+  <div class="container">
+    <div class="levels" id="levels-container">
+    </div>
+  </div>
+
+  <script>
+    const TOTAL_LEVELS = 30;
+
+    let currentLevel = parseInt(localStorage.getItem('currentLevel')) || 1;
+    let score = parseInt(localStorage.getItem('score')) || 0;
+
+    const levelsContainer = document.getElementById('levels-container');
+    const currentLevelSpan = document.getElementById('current-level');
+    const scoreSpan = document.getElementById('score');
+    function updateTopRight() {
+      currentLevelSpan.textContent = currentLevel;
+      scoreSpan.textContent = score;
+    }
+    function generateLevels() {
+      levelsContainer.innerHTML = '';
+      for(let i = 1; i <= TOTAL_LEVELS; i++) {
+        const levelDiv = document.createElement('div');
+        levelDiv.classList.add('level');
+        if(i > currentLevel) {
+          levelDiv.classList.add('locked');
+        }
+        levelDiv.dataset.level = i;
+        levelDiv.innerHTML = `
+          <div class="level-number">Level ${i}</div>
+          <div class="status">${i < currentLevel ? 'Completed' : (i === currentLevel ? 'Current' : 'Locked')}</div>
+        `;
+        levelsContainer.appendChild(levelDiv);
+      }
+    }
+    levelsContainer.addEventListener('click', e => {
+      const levelDiv = e.target.closest('.level');
+      if(!levelDiv) return;
+
+      const levelNum = parseInt(levelDiv.dataset.level);
+      if(levelNum > currentLevel) {
+        alert('This level is locked. Complete previous levels first!');
+        return;
+      }
+
+      playLevel(levelNum);
+    });
+
+    function playLevel(levelNum) {
+      const play = confirm(`Play Level ${levelNum}? Click OK to complete this level.`);
+      if(play) {
+        if(levelNum === currentLevel) {
+          const gainedScore = Math.floor(Math.random() * 41) + 10;
+          score += gainedScore;
+          currentLevel++;
+          if(currentLevel > TOTAL_LEVELS) currentLevel = TOTAL_LEVELS;
+          alert(`Level ${levelNum} completed! You earned ${gainedScore} points.`);
+          saveProgress();
+          updateTopRight();
+          generateLevels();
+        } else {
+          alert(`You have already completed Level ${levelNum}.`);
+        }
+      }
+    }
+    function saveProgress() {
+      localStorage.setItem('currentLevel', currentLevel);
+      localStorage.setItem('score', score);
+    }
+
+    updateTopRight();
+    generateLevels();
+  </script>
+</body>
+</html>

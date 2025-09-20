@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gamified Challenges Schedule</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      font-family: 'Montserrat', sans-serif;
+      background: url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-y: auto;
+
+    }
+
+    .container {
+      background: rgba(0, 0, 30, 0.85);
+      border-radius: 15px;
+      padding: 40px 50px;
+      max-width: 700px;
+      width: 90%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      margin-top: 50px;
+    }
+
+    h1 {
+      text-align: center;
+      font-weight: 700;
+      font-size: 2.8rem;
+      margin: 0 0 30px 0;
+      
+    }
+    .container::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      bottom: 40px;
+      left: 40px;
+      width: 4px;
+      background: #4a90e2;
+      border-radius: 2px;
+    
+      z-index: 1;
+    }
+    .task-section {
+      position: relative;
+      padding-left: 80px;
+      z-index: 2;
+    }
+    .task-section::before {
+      content: '';
+      position: absolute;
+      left: 28px;
+      top: 20px;
+      width: 24px;
+      height: 24px;
+      background: #4a90e2;
+      border-radius: 50%;
+      
+    }
+
+    .task-section h2 {
+      margin: 0 0 20px 0;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: #a0c4ff;
+      text-shadow: 0 0 6px #000;
+    }
+
+    .task-item {
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+      color: #d0e6ff;
+      text-shadow: 0 0 3px #000;
+    }
+
+    .task-item span {
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .date {
+      font-style: italic;
+      margin-left: 8px;
+      color: #a8cfff;
+    }
+    body::-webkit-scrollbar {
+      width: 8px;
+    }
+    body::-webkit-scrollbar-track {
+      background: rgba(0,0,0,0.1);
+    }
+    body::-webkit-scrollbar-thumb {
+      background: #4a90e2;
+      border-radius: 4px;
+    }
+    @media (max-width: 600px) {
+      .container {
+        padding: 30px 20px;
+        width: 95%;
+      }
+      .task-section {
+        padding-left: 60px;
+      }
+      .container::before {
+        left: 30px;
+      }
+      .task-section::before {
+        left: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Gamified Challenges Schedule</h1>
+
+    <section class="task-section">
+      <h2>Daily Task</h2>
+      <div class="task-item">
+        <span>Task 1:</span> Introduction to AI
+        <span class="date">7 sep 2025</span>
+      </div>
+      <div class="task-item">
+        <span>Task 2:</span> Basic keys of AI
+        <span class="date">8 sep 2025</span>
+      </div>
+      <div class="task-item">
+        <span>Task 3:</span> Conditional Statements
+        <span class="date">9 sep 2025</span>
+      </div>
+      <div class="task-item">
+        <span>Task 4:</span> Loops and Iterations
+        <span class="date">10 sep 2025</span>
+    </section>
+
+    <section class="task-section">
+      <h2>Weekly Task</h2>
+      <div class="task-item">
+        <span>Project 1:</span> Build a Simple Calculator
+        <span class="date"> First Week of sep </span>
+      </div>
+      <div class="task-item">
+        <span>Project 2:</span> Create a To-Do List App
+        <span class="date"> Second Week of sep</span>
+      </div>
+      <div class="task-item">
+        <span>Project 3:</span> Develop a Weather App
+        <span class="date"> Third Week of sep</span>
+      </div>
+    </section>
+
+    <section class="task-section">
+      <h2>Monthly Task</h2>
+      <div class="task-item">
+        <span>Challenge 1:</span> Complete the Coding Quest Level 1
+        <span class="date">June 2024</span>
+      </div>
+      <div class="task-item">
+        <span>Challenge 2:</span> Participate in the Hackathon Finale
+        <span class="date">30 June 2024</span>
+      </div>
+      <div class="task-item">
+        <span>Challenge 3:</span> Submit Final Project Presentation
+        <span class="date">1 July 2024</span>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

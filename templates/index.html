@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Skill Share</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="container">
+    <h1>Skill Share</h1>
+    <nav>
+      <ul>
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        {% if 'username' in session %}
+          <li><a href="{{ url_for('profile') }}">Profile</a></li>
+          <li><a href="{{ url_for('logout') }}" class="signin">Logout</a></li>
+        {% else %}
+          <li><a href="#signin" class="signin">SignIn</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-messages">
+        {% for category, message in messages %}
+          <div class="flash-message flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <section class="hero">
+    <img src="{{ url_for('static', filename='images/3.jpg') }}" alt="Hero Image" />
+    <div class="menu">
+      <h1>Next Gen AI Learning</h1>
+      <h3>Learn code step by step with personalized<br />mentoring and gamified challenges</h3>
+    </div>
+  </section>
+
+  <section class="features">
+    <a href="{{ url_for('daily_task') }}" class="feature info">
+      <h3>Daily Task</h3>
+      <p>Complete challenges and earn points to climb the leaderboard</p>
+    </a>
+    <a href="{{ url_for('information') }}" class="feature task">
+      <h3>Information</h3>
+      <p>All the details you need about the event schedule</p>
+    </a>
+    <a href="{{ url_for('level_page') }}" class="feature level">
+      <h3>Level Complete</h3>
+      <p>Track your progress and see how far you've come in the competition</p>
+    </a>
+    <div class="feature">
+        <h3>Coding Quest</h3>
+        <p>Navigate through the enchanted forest by solving basic coding puzzles</p>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h1>About Us</h1>
+    <div class="about-content">
+      <div class="images">
+        <img src="{{ url_for('static', filename='images/e.jpg') }}" alt="Team Image" />
+       
+      </div>
+      <div class="text">
+        <p>
+          We are a team passionate about making AI education simple and engaging for everyone. In today's world, students are eager to learn about AI, but many struggle with limited resources and lack of mentors.
+        </p>
+        <p>
+          That's where we come in. Our platform acts as a personal AI-powered mentor, guiding students step by step in their learning journey. Through daily topics, AI-generated tasks, and interactive challenges, we provide a clear roadmap to master AI concepts with confidence.
+        </p>
+        <p>
+          We believe learning should be fun and practical, not overwhelming. That's why we've designed a gamified system where students progress level by level, unlocking new challenges as they grow. AI itself becomes the teacher, making the journey engaging, personalized, and supportive.
+        </p>
+        <p>
+          Our mission is to empower the next generation of innovators by giving them the right tools, guidance, and confidence to explore the world of Artificial Intelligence.
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  {% if 'username' not in session %}
+  <div class="cs" id="signin">
+    <form action="{{ url_for('signin') }}" method="POST">
+      <h1>Sign In</h1>
+      <input type="text" name="username" placeholder="Username" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="tel" name="mobile" placeholder="Mobile number" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <input type="submit" value="Sign In">
+    </form>   
+  </div>
+  {% endif %}
+
+  <footer id="contact">
+    <p>&copy; 2024 Skill Share. All rights reserved.</p>
+    <p>contact no: 8778106799</p>
+    <p>Email: immuhil2006@gmail.com</p>
+    <p>Address: Thrissur, Kerala</p>
+    <P>we are the students of NGP college</P>
+  </footer>
+</body>
+</html>
