@@ -249,34 +249,23 @@ def signin():
     if request.method == "POST":
         username = request.form.get("username")
         password = request.form.get("password")
-        email = request.form.get("email")
-        mobile = request.form.get("mobile")
         
         if not username or not password:
             flash("Username and password are required", "error")
             return render_template("signin.html")
         
-        # Create new user or validate existing user
-        if username not in users_data:
-            users_data[username] = {
-                'password': password,
-                'email': email,
-                'mobile': mobile,
-                'score': 0,
-                'current_level': 1,
-                'completed_daily_tasks': [],
-                'created_date': datetime.now().isoformat()
-            }
-            save_user_data()
-            flash(f"Welcome {username}! Account created successfully.", "success")
+        # Check if user exists and validate password
+        if username in users_data:
+            if users_data[username]['password'] == password:
+                session['username'] = username
+                flash(f"Welcome back {username}!", "success")
+                return redirect(url_for("daily_task"))
+            else:
+                flash("Invalid password", "error")
         else:
-            if users_data[username]['password'] != password:
-                flash("Invalid credentials", "error")
-                return render_template("signin.html")
-            flash(f"Welcome back {username}!", "success")
+            flash("Username not found. Please sign up first.", "error")
         
-        session['username'] = username
-        return redirect(url_for("home"))
+        return render_template("signin.html")
     
     return render_template("signin.html")
 
@@ -287,6 +276,42 @@ def logout():
     session.clear()
     flash(f"Goodbye {username}! You have been logged out successfully.", "success")
     return redirect(url_for('home'))
+
+@app.route("/signup", methods=["GET", "POST"])
+def signup():
+    if request.method == "POST":
+        username = request.form.get("username")
+        password = request.form.get("password")
+        email = request.form.get("email")
+        mobile = request.form.get("mobile")
+        
+        if not username or not password or not email or not mobile:
+            flash("All fields are required", "error")
+            return render_template("signup.html")
+        
+        # Check if username already exists
+        if username in users_data:
+            flash("Username already exists. Please choose another username.", "error")
+            return render_template("signup.html")
+        
+        # Create new user
+        users_data[username] = {
+            'password': password,
+            'email': email,
+            'mobile': mobile,
+            'score': 0,
+            'current_level': 1,
+            'completed_daily_tasks': [],
+            'created_date': datetime.now().isoformat()
+        }
+        save_user_data()
+        
+        # Log the user in after successful signup
+        session['username'] = username
+        flash(f"Welcome {username}! Your account has been created successfully.", "success")
+        return redirect(url_for("daily_task"))
+    
+    return render_template("signup.html")
 
 @app.route('/daily-task')
 def daily_task():
